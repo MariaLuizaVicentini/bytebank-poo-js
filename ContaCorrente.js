@@ -2,13 +2,10 @@ import { Cliente } from "./Cliente.js";
 
 export class ContaCorrente{
     static numeroDeContas = 0;
-    agencia;
-    _cliente;
-   // #saldo =0 https://github.com/tc39/proposal-class-fields#private-fields
-   _saldo = 0;
+
     
 
-
+ 
     set cliente(novoValor){
         if(novoValor instanceof Cliente){
             this._cliente = novoValor;
@@ -27,6 +24,8 @@ export class ContaCorrente{
         this.agencia = agencia;
         this.cliente = cliente;
         ContaCorrente.numeroDeContas += 1;
+        this._saldo = 0;
+
     }
 
 
@@ -46,7 +45,6 @@ export class ContaCorrente{
     }
 
     tranferir(valor, conta){
-        
         const valorSacado = this.sacar(valor);
         conta.depositar(valorSacado);
         
