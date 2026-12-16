@@ -1,17 +1,18 @@
 import { Cliente } from "./Cliente.js"
-import { Conta } from "./Conta.js"
 import { ContaCorrente } from "./ContaCorrente.js";
 import { ContaPoupanca } from "./ContaPoupanca.js";
 
 const cliente1 = new Cliente("Ricardo", 11122233309);
-const cliente2 = new Cliente("Alice", 88822233309);
 
 
-const contaCorrenteRicardo = new ContaCorrente(0,1001, cliente1);
-contaCorrenteRicardo.depositar(500);
-contaCorrenteRicardo.sacar(100);
+const cc = new ContaCorrente(0,cliente1, 1001);
+cc.depositar(500);
+cc.sacar(100);
 
-const contaPoupanca = new ContaPoupanca(50, cliente2, 1001);
+const cp = new ContaPoupanca(0,cliente1, 1001);
+cp.depositar(50);
+cp.sacar(10);
 
-console.log(contaCorrenteRicardo);
-console.log(contaPoupanca);
+
+console.log(cc);
+console.log(cp);
