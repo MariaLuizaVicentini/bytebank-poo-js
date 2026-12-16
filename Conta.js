@@ -1,12 +1,13 @@
 export class Conta {
 
     constructor(saldoInicial, cliente, agencia) {
-        this._saldo = saldoInicial;
-        this._cliente = cliente;
-        this._agencia = agencia;
         if (this.constructor == Conta) {
             throw new Error("A classe Conta é abstrata e não deve instanciada diretamente");
         }
+        
+        this._saldo = saldoInicial;
+        this._cliente = cliente;
+        this._agencia = agencia;
     }
 
     set cliente(novoValor) {
@@ -23,9 +24,9 @@ export class Conta {
         return this._saldo;
     }
 
+    // metodo abstrato - serve pra ser sobrescrito
     sacar(valor) {
-        let taxa = 1
-        return this._sacar(valor, taxa)
+        throw new Error("O metodo sacar() da class Conta é abstrato");
     }
 
     _sacar(valor, taxa) {
