@@ -1,56 +1,83 @@
 # Os 4 pilares da Programação Orientada a Objetos
 
-## Abstração
+## 1. Abstração
 
-A abstração consiste em um dos pontos mais importantes dentro de qualquer linguagem Orientada a Objetos. Como estamos lidando com uma representação de um objeto real, temos que imaginar o que esse objeto irá realizar dentro de nosso sistema.
+A abstração consiste em representar elementos do mundo real dentro de um sistema, considerando apenas as características e os comportamentos que são relevantes para o contexto da aplicação.
 
-São três pontos que devem ser levados em consideração nessa abstração:
+Antes de criar uma classe, precisamos entender o papel daquele objeto dentro do sistema e definir o que ele precisa representar e realizar.
 
-IDENTIDADE
-- O primeiro ponto é darmos uma identidade ao objeto que iremos criar.
-- Essa identidade deve ser única dentro do sistema para que não haja conflito.
-- Na maior parte das linguagens, há o conceito de pacotes (ou namespaces)
-- Nessas linguagens, a identidade do objeto não pode ser repetida dentro do pacote, e não necessariamente no sistema inteiro
+Podemos dividir essa definição em três pontos:
 
-CARACTERISTICAS
-- A segunda parte diz respeito a características do objeto.
-- Como sabemos, no mundo real qualquer objeto possui elementos que o definem.
-- Dentro da programação orientada a objetos, essas características são nomeadas propriedades.
+**IDENTIDADE**
+- É o que permite identificar um objeto dentro do sistema.
+- Cada objeto pode possuir uma identificação única, evitando confusões entre diferentes registros.
+- Em programação, essa identificação pode ser representada por um ID, CPF, código etc.
+- O nome de uma classe também precisa ser definido dentro de um contexto, respeitando as regras de organização da linguagem.
 
-COMPORTAMENTO
-- a terceira parte é definirmos as ações que o objeto irá executar
-- Essas ações, ou eventos, são chamados métodos
+**CARACTERÍSTICAS**
+- São os elementos que descrevem o objeto.
+- Na programação orientada a objetos, essas características são representadas por propriedades (atributos).
+- Exemplo: um funcionário pode possuir nome, CPF e salário.
 
----
-## Encapsulamento
-
-O encapsulamento é uma das principais técnicas que define a programação orientada a objetos. Se trata de um dos elementos que adicionam segurança à aplicação em uma programação orientada a objetos pelo fato de esconder as propriedades.
-
-A maior parte das linguagens orientadas a objetos implementam o encapsulamento baseado em propriedades privadas, ligadas a métodos especiais chamados getters e setters, que irão retornar e setar o valor da propriedade, respectivamente.
-
-Essa atitude evita o acesso direto a propriedade do objeto, adicionando uma outra camada de segurança à aplicação.
-
-Para fazermos um paralelo com o que vemos no mundo real, temos o encapsulamento em outros elementos. Por exemplo, quando clicamos no botão ligar da televisão, não sabemos o que está acontecendo internamente. Podemos então dizer que os métodos que ligam a televisão estão encapsulados.
+**COMPORTAMENTOS**
+- São as ações que o objeto pode executar.
+- Na programação orientada a objetos, essas ações são representadas por métodos.
+- Exemplo: um funcionário pode receber uma bonificação ou autenticar-se no sistema.
 
 ---
 
-## Herança
+## 2. Encapsulamento
 
+O encapsulamento consiste em proteger os dados internos de um objeto e controlar como eles podem ser acessados ou modificados.
 
-O reuso de código é uma das grandes vantagens da programação orientada a objetos. Muito disso se dá por uma questão que é conhecida como herança.
+Em vez de permitir que qualquer parte do sistema altere diretamente as propriedades de um objeto, podemos restringir esse acesso e disponibilizar métodos responsáveis por realizar essas operações.
 
-Uma superclasse possui propriedades e metodos, e uma subclasse herda essas caracteristicas e comportamento. 
+Uma das formas de implementar isso é utilizando propriedades privadas e métodos especiais chamados **getters e setters**.
 
---
+- Getter: permite consultar o valor de uma propriedade.
+- Setter: permite modificar o valor de uma propriedade, podendo aplicar validações antes da alteração.
 
-## Poliformismo
+Essa abordagem ajuda a proteger os dados e garante que o objeto mantenha suas regras de funcionamento.
 
-Na natureza, existem animais capazes de alterar sua forma conforme a necessidade. É dessa ideia que vem o conceito de polimorfismo na orientação a objetos.
+**Exemplo do mundo real:**
 
-Polimorfismo significa **"muitas formas"** e representa a capacidade de algo assumir diferentes formas ou comportamentos.
+Quando apertamos o botão de ligar de uma televisão, não precisamos conhecer todo o funcionamento interno do aparelho. Apenas utilizamos uma interface que permite executar aquela ação.
 
-Na prática, permite que classes filhas herdem um método de uma classe pai e implementem seu próprio comportamento, alterando seu funcionamento interno.
+Na programação, a ideia é semelhante: utilizamos os métodos disponibilizados pelo objeto sem precisar conhecer todos os detalhes de sua implementação interna.
+
+---
+
+## 3. Herança
+
+A herança permite que uma classe aproveite características e comportamentos definidos em outra classe, evitando a duplicação desnecessária de código.
+
+Na programação orientada a objetos, temos dois conceitos importantes:
+
+- **Superclasse (classe pai):** define características e comportamentos que podem ser compartilhados.
+- **Subclasse (classe filha):** herda essas características e comportamentos, podendo também adicionar novas propriedades e implementar comportamentos próprios.
 
 **Exemplo:**
+
+Imagine uma classe `Funcionario` que possui nome, salário e um método para calcular bonificação.
+
+Podemos criar as classes `Gerente` e `Diretor` como subclasses de `Funcionario`.
+
+Assim, ambas aproveitam o que já foi definido na classe pai, sem precisar reescrever tudo.
+
+---
+
+## 4. Polimorfismo
+
+Polimorfismo significa **"muitas formas"** e representa a capacidade de objetos diferentes responderem à mesma operação de maneiras diferentes.
+
+Na prática, uma classe filha pode sobrescrever (override) um método herdado da classe pai, implementando um comportamento específico.
+
+**Exemplo:**
+
 - A classe `Conta` possui o método `sacar()`, responsável por realizar um saque.
-- As classes `ContaSalario`, `ContaCorrente` e `ContaPoupanca` herdam esse método, mas podem implementar suas próprias regras e taxas de saque.
+- As classes `ContaSalario`, `ContaCorrente` e `ContaPoupanca` podem implementar suas próprias regras de saque.
+- Assim, todas possuem o método `sacar()`, mas cada uma pode executá-lo de maneira diferente.
+
+Isso permite trabalhar com diferentes tipos de objetos utilizando uma mesma interface, sem precisar conhecer todos os detalhes de implementação de cada classe.
+
+---
